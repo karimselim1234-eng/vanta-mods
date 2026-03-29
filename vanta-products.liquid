@@ -1,0 +1,69 @@
+<section class="vanta-products">
+  <div class="section-header">
+    <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+  </div>
+
+  <div class="vanta-products__grid">
+    {% for block in section.blocks %}
+      <div class="vanta-product-card" {{ block.shopify_attributes }}>
+        <div class="vanta-product-card__img">
+          {% if block.settings.product_image %}
+            <img src="{{ block.settings.product_image | img_url: 'master' }}" alt="{{ block.settings.name }}">
+          {% else %}
+            <div class="product-img-fallback">
+              <div class="product-img-dots"></div>
+              <div class="product-img-glow"></div>
+            </div>
+          {% endif %}
+          {% if block.settings.badge != blank %}
+            <span class="vanta-product-card__badge">{{ block.settings.badge }}</span>
+          {% endif %}
+        </div>
+        <div class="vanta-product-card__info">
+          <div class="vanta-product-card__name">{{ block.settings.name }}</div>
+          <p class="vanta-product-card__desc">{{ block.settings.description }}</p>
+          <div class="vanta-product-card__footer">
+            <div>
+              <span class="vanta-product-card__price-label">From</span>
+              <span class="vanta-product-card__price">{{ block.settings.price }}</span>
+            </div>
+            <a href="{{ block.settings.link }}" class="vanta-product-card__btn">View →</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vanta Products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow",  "default": "✦ Collections" },
+    { "type": "text", "id": "title",   "label": "Heading",  "default": "Choose Your Universe" }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        { "type": "image_picker", "id": "product_image", "label": "Product image" },
+        { "type": "text",         "id": "badge",         "label": "Badge (e.g. Bestseller)", "default": "Bestseller" },
+        { "type": "text",         "id": "name",          "label": "Product name",  "default": "Galaxy Series" },
+        { "type": "textarea",     "id": "description",   "label": "Description",   "default": "Deep space constellation with swirling nebula and shooting stars." },
+        { "type": "text",         "id": "price",         "label": "Price",         "default": "£89" },
+        { "type": "url",          "id": "link",          "label": "Product link" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Vanta Products",
+    "blocks": [
+      { "type": "product_card", "settings": { "badge": "Bestseller", "name": "Galaxy Series",    "description": "Deep space constellation with swirling nebula and shooting stars. Available in violet, blue and white.", "price": "£89" } },
+      { "type": "product_card", "settings": { "badge": "New",        "name": "Aurora Series",    "description": "Northern lights rendered in LED — sweeping curtains of light in emerald, violet and midnight blue.",    "price": "£99" } },
+      { "type": "product_card", "settings": { "badge": "Custom",     "name": "Bespoke Edition",  "description": "Your vision, your sky. Custom design and your car's exact dimensions, crafted just for you.",           "price": "£149" } }
+    ]
+  }]
+}
+{% endschema %}

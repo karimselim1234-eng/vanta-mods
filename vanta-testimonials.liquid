@@ -1,0 +1,51 @@
+<section class="vanta-testimonials">
+  <div class="section-divider" style="padding:0;margin-bottom:40px;">
+    <div class="divider-line"></div>
+    <span class="divider-label">{{ section.settings.divider_text }}</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="vanta-testimonials__grid">
+    {% for block in section.blocks %}
+      <div class="vanta-testimonial-card" {{ block.shopify_attributes }}>
+        <p class="vanta-testimonial-card__text">{{ block.settings.quote }}</p>
+        <div class="vanta-testimonial-card__author">
+          <div class="vanta-testimonial-card__avatar">{{ block.settings.initials }}</div>
+          <div>
+            <span class="vanta-testimonial-card__name">{{ block.settings.name }}</span>
+            <span class="vanta-testimonial-card__role">{{ block.settings.role }}</span>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vanta Testimonials",
+  "settings": [
+    { "type": "text", "id": "divider_text", "label": "Section label", "default": "What Customers Say" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote",    "label": "Review text", "default": "Absolutely blew my mind. My panoramic roof looks like I'm driving through space." },
+        { "type": "text",     "id": "initials", "label": "Initials",    "default": "JM" },
+        { "type": "text",     "id": "name",     "label": "Name",        "default": "James M." },
+        { "type": "text",     "id": "role",     "label": "Car & City",  "default": "BMW M4 · Manchester" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Vanta Testimonials",
+    "blocks": [
+      { "type": "review", "settings": { "quote": "Absolutely blew my mind. My panoramic roof looks like I'm driving through space. Every passenger loses it when they see it.", "initials": "JM", "name": "James M.",       "role": "BMW M4 · Manchester" } },
+      { "type": "review", "settings": { "quote": "The quality is incredible for the price. The tutorial video made everything so clear and straightforward to understand.",      "initials": "SK", "name": "Sophie K.",     "role": "Tesla Model 3 · London" } },
+      { "type": "review", "settings": { "quote": "Got a sample first and immediately ordered the full Galaxy set. Our customers absolutely love the result.",                   "initials": "RT", "name": "R. Tuning Co.", "role": "Trade Partner · Bristol" } }
+    ]
+  }]
+}
+{% endschema %}

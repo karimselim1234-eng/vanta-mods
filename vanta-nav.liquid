@@ -1,0 +1,23 @@
+<nav class="vanta-nav">
+  <a href="{{ routes.root_url }}" class="vanta-nav__logo">VANTA<span>MODS</span></a>
+
+  <ul class="vanta-nav__links">
+    <li><a href="{{ routes.collections_url }}">Products</a></li>
+    <li><a href="/pages/gallery">Gallery</a></li>
+    <li><a href="/pages/trade">Trade</a></li>
+    <li><a href="/pages/contact">Contact</a></li>
+  </ul>
+
+  <a href="{{ routes.collections_url }}" class="vanta-nav__cta">Shop Now</a>
+
+  <button class="vanta-nav__hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+{% schema %}
+{
+  "name": "Vanta Nav",
+  "settings": []
+}
+{% endschema %}

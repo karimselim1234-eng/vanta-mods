@@ -1,0 +1,33 @@
+<div class="vanta-stats">
+  {% for block in section.blocks %}
+    <div class="vanta-stats__item" {{ block.shopify_attributes }}>
+      <span class="vanta-stats__number">{{ block.settings.number }}</span>
+      <span class="vanta-stats__label">{{ block.settings.label }}</span>
+    </div>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Vanta Stats",
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "500+" },
+        { "type": "text", "id": "label",  "label": "Label",  "default": "Cars Transformed" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Vanta Stats",
+    "blocks": [
+      { "type": "stat", "settings": { "number": "500+", "label": "Cars Transformed" } },
+      { "type": "stat", "settings": { "number": "100+", "label": "Designs Available" } },
+      { "type": "stat", "settings": { "number": "3",    "label": "Size Categories"  } },
+      { "type": "stat", "settings": { "number": "5★",   "label": "Average Rating"   } }
+    ]
+  }]
+}
+{% endschema %}

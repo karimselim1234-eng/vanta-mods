@@ -1,0 +1,19 @@
+<footer class="vanta-footer">
+  <a href="{{ routes.root_url }}" class="vanta-footer__logo">VANTAMODS</a>
+
+  <ul class="vanta-footer__links">
+    <li><a href="{{ routes.collections_url }}">Products</a></li>
+    <li><a href="/pages/trade">Trade</a></li>
+    <li><a href="/pages/contact">Contact</a></li>
+    <li><a href="/pages/install-guide">Install Guide</a></li>
+  </ul>
+
+  <span class="vanta-footer__copy">© {{ 'now' | date: '%Y' }} Vanta Mods. All rights reserved.</span>
+</footer>
+
+{% schema %}
+{
+  "name": "Vanta Footer",
+  "settings": []
+}
+{% endschema %}

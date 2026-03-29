@@ -1,0 +1,50 @@
+<section class="vanta-hero">
+  <div class="vanta-hero__glow"></div>
+
+  <p class="vanta-hero__eyebrow fade-up-1">{{ section.settings.eyebrow }}</p>
+
+  <h1 class="vanta-hero__title fade-up-2">
+    <span class="line1">{{ section.settings.title_line1 }}</span>
+    <span class="line2">{{ section.settings.title_line2 }}</span>
+  </h1>
+
+  <p class="vanta-hero__subtitle fade-up-3">{{ section.settings.subtitle }}</p>
+
+  <div class="vanta-hero__btns fade-up-4">
+    <a href="{{ section.settings.btn1_url }}" class="btn btn-primary">{{ section.settings.btn1_label }}</a>
+    <a href="{{ section.settings.btn2_url }}" class="btn btn-secondary">{{ section.settings.btn2_label }}</a>
+  </div>
+
+  <div class="vanta-hero__preview fade-up-5">
+    <div class="vanta-hero__preview-inner">
+      <div class="hero-stars-overlay"></div>
+      {% if section.settings.hero_image %}
+        <img src="{{ section.settings.hero_image | img_url: 'master' }}"
+             alt="Vanta Mods LED Sunroof"
+             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0.85;">
+      {% endif %}
+      <div class="hero-bottom-glow"></div>
+      <div class="hero-edge-glow"></div>
+      <span class="hero-preview-label">{{ section.settings.preview_label }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vanta Hero",
+  "settings": [
+    { "type": "text",  "id": "eyebrow",       "label": "Eyebrow text",     "default": "✦ Premium Automotive Lighting" },
+    { "type": "text",  "id": "title_line1",   "label": "Title line 1",     "default": "Your Sunroof." },
+    { "type": "text",  "id": "title_line2",   "label": "Title line 2",     "default": "The Galaxy." },
+    { "type": "textarea","id":"subtitle",      "label": "Subtitle",         "default": "Transform your car's sunroof into a breathtaking LED constellation — available in a wide range of designs, from small sunroofs to full panoramic roofs." },
+    { "type": "text",  "id": "btn1_label",    "label": "Button 1 text",    "default": "Explore Designs" },
+    { "type": "url",   "id": "btn1_url",      "label": "Button 1 link" },
+    { "type": "text",  "id": "btn2_label",    "label": "Button 2 text",    "default": "Request a Sample" },
+    { "type": "url",   "id": "btn2_url",      "label": "Button 2 link" },
+    { "type": "image_picker", "id": "hero_image", "label": "Sunroof preview image" },
+    { "type": "text",  "id": "preview_label", "label": "Preview label",    "default": "Galaxy Series — Panoramic" }
+  ],
+  "presets": [{ "name": "Vanta Hero" }]
+}
+{% endschema %}
